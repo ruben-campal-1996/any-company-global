@@ -1,61 +1,53 @@
-CREATE TABLE Food_Category (
+CREATE TABLE food_category (
     id_food_category INTEGER PRIMARY KEY,
     name VARCHAR(100)
-)
+);
 
-CREATE TABLE Food_Subcategory (
+CREATE TABLE food_subcategory (
     id_food_subcategory INTEGER PRIMARY KEY,
     name VARCHAR(100),
     id_food_category INTEGER,
     FOREIGN KEY(id_food_category)
-        REFERENCES Food_Category(id_food_category)
-)
+        REFERENCES food_category(id_food_category)
+);
 
-CREATE TABLE Continent (
+CREATE TABLE continent (
     id_continent INTEGER PRIMARY KEY,
     name VARCHAR(50)
-)
+);
 
-CREATE TABLE Countries (
-    id_country INTEGER PRIMARY KEY,
+CREATE TABLE countries (
+    country_code CHAR(5) PRIMARY KEY,
     country VARCHAR(50),
-    country_code CHAR(5) UNIQUE,
     id_continent INTEGER,
     FOREIGN KEY(id_continent)
-        REFERENCES Continent(id_continent)
-)
+        REFERENCES continent(id_continent)
+);
 
-CREATE TABLE Cities(
+CREATE TABLE cities(
     id_city INTEGER PRIMARY KEY,
     city VARCHAR(100),
-    id_country INTEGER,
-    FOREIGN KEY(id_country)
-        REFERENCES Countries(id_country)
-)
+    country_code CHAR(5),
+    FOREIGN KEY(country_code)
+        REFERENCES countries(country_code)
+);
 
-CREATE TABLE Sales(
+CREATE TABLE sales(
     id_sale INTEGER PRIMARY KEY,
     date DATE,
     unit_sales BIGINT,
     id_city INTEGER,
     id_food_subcategory INTEGER,
         FOREIGN KEY(id_city)
-            REFERENCES Cities(id_city),
+            REFERENCES cities(id_city),
 
         FOREIGN KEY(id_food_subcategory)
-            REFERENCES Food_Subcategory(id_food_subcategory)
-)
-
-/* Orden correcto de inserción de datos: 
-- Continent
-- Countries
-- Cities
-- Food_Category
-- Food_Subcategory
-- Sales */
+            REFERENCES food_subcategory(id_food_subcategory)
+);
 
 
-INSERT INTO Continent(name)
+
+INSERT INTO continent(name)
 VALUES
 ('Europe'),
 ('North America'),
@@ -63,35 +55,35 @@ VALUES
 ('Oceania');
 
 
-INSERT INTO Countries(country, country_code, id_continent)
+INSERT INTO countries(country_code, country, id_continent)
 VALUES
-('Belgium', 'BEL', 1),
-('Brazil', 'BRA', 3),
-('Canada', 'CAN', 2),
-('Germany', 'DEU', 1),
-('Denmark', 'DNK', 1),
-('France', 'FRA', 1),
-('Ireland', 'IRL', 1),
-('United States', 'USA', 2),
-('Uruguay', 'URY', 3),
-('Samoa', 'WSM', 4);
+('BEL', 'Belgium', 1),
+('BRA', 'Brazil', 3),
+('CAN', 'Canada', 2),
+('DEU', 'Germany', 1),
+('DNK', 'Denmark', 1),
+('FRA', 'France', 1),
+('IRL', 'Ireland', 1),
+('USA', 'United States', 2),
+('URY', 'Uruguay', 3),
+('WSM', 'Samoa', 4);
 
 
-INSERT INTO Cities(city, id_country)
+INSERT INTO cities(city, country_code)
 VALUES
-('Brussels', 1),
-('Rio de Janeiro', 2),
-('Vancouver', 3),
-('Berlin', 4),
-('Copenhagen', 5),
-('Paris', 6),
-('Dublin', 7),
-('Washington D.C.', 8),
-('Montevideo', 9),
-('Apia', 10);
+('Brussels', 'BEL'),
+('Rio de Janeiro', 'BRA'),
+('Vancouver', 'CAN'),
+('Berlin', 'DEU'),
+('Copenhagen', 'DNK'),
+('Paris', 'FRA'),
+('Dublin', 'IRL'),
+('Washington D.C.', 'USA'),
+('Montevideo', 'URY'),
+('Apia', 'WSM');
 
 
-INSERT INTO Food_Category(name)
+INSERT INTO food_Category(name)
 VALUES
 ('Beverages'),
 ('Dairy'),
@@ -99,10 +91,11 @@ VALUES
 ('Fruits'),
 ('Commercially prepared items');
 
-INSERT INTO Food_Subcategory(name,id_food_category)
+INSERT INTO food_Subcategory(name,id_food_category)
+VALUES
 ('Carbonated non-alcoholic',1),
-('Low-fat milk',2),
-('Nuts and seeds raw',3),
+('Low-fat milk', 2),
+('Nuts and seeds raw', 3),
 ('Fruit juice', 4),
 ('Packaged nuts', 5),
 ('Canned fruit juice',4),
@@ -111,14 +104,29 @@ INSERT INTO Food_Subcategory(name,id_food_category)
 ('Not sweet packaged, snacks', 5),
 ('Sweet frozen (ice cream)', 5);
 
-INSERT INTO Sales(date, unit_sales, id_city, id_food_subcategory)
+INSERT INTO sales(date, unit_sales, id_city, id_food_subcategory)
 VALUES
-('',,,),
-('',,,),
-('',,,),
-('',,,),
-('',,,),
+('2021-10-06', 1906983 , 1, 1),
+('2021-10-13', 652432000, 2, 2),
+('2021-11-10', 354097000, 3, 3),
+('2021-11-24', 132004000, 4, 4),
+('2021-12-07', 80125000, 5, 5),
+('2021-12-15', 754945000, 6, 4),
+('2021-12-22', 112873000, 7, 5),
+('2022-01-07', 90086000, 8, 5),
+('2022-01-15', 140941000, 9, 5),
+('2022-01-22', 6000000, 10, 5);
 
-/* Pendiente: Realizar tablas intermedias, se requieren de 2, el orden entre las tablas es alfabético
+/* 
+Pendiente: Realizar tablas intermedias, se requieren de 2, el orden entre las tablas es alfabético
 Revisar como usar country_code como PRIMARY KEY en TABLE Country
  */
+/* 
+Orden correcto de inserción de datos: De la Tabla mas fuerte a la mas débil
+- Continent
+- Countries
+- Cities
+- Food_Category
+- Food_Subcategory
+- Sales 
+*/
