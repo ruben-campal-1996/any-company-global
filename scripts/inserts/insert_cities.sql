@@ -1,4 +1,4 @@
-INSERT INTO cities(city, country_code)
+INSERT INTO cities(name, country_code)
 VALUES
 ('Brussels', 'BEL'),
 ('Rio de Janeiro', 'BRA'),

@@ -117,4 +117,21 @@ Revisad el apartado **Datos que van relacionados** del **README** para saber en 
 
 **EJEMPLO:** Por lógica, dentro de food_category, podemos encontrar varios food_subcategory, entonces.. Si añadimos la FK a food_category, podemos acceder a la food_subcategory? Pues no, porque la FK se añade siempre a la tabla DEBIL, desde food_subcategory SI que podríamos saber de que categoría provienen estas subcategorias.
 
-## Relación entre tablas. Diagrama Entidad-Relación
+## Relación entre tablas. Diagrama Entidad-Relación Chen
+
+Todas las tablas bajo mi punto de vista pertenencen a una relación 1:N (1 a muchos)
+
+- De 1 categoría pueden haber varias subcategorías.
+- 1 continente alberga varios paises.
+- 1 pais alberga varias ciudades.
+
+Sales: ¿El cliente puede realizar una venta que albergue varias ciudades o productos?
+
+Si es así, hay que realizar tablas intermedias con relacio N:M Muchos a muchos
+
+En mi caso, no veo sentido que se pueda hacer una venta desde varios puntos distintos, porque normalmente se hace la compra desde una sucursal o ente, pero si veo lógico poder hacer una compra de varios productos.
+
+
+![Foto Diagrama Chen](assets/img/Diagrama_ER_Chen.drawio.png)
+
+

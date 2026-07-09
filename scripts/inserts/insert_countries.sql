@@ -1,4 +1,4 @@
-INSERT INTO countries(country_code, country, id_continent)
+INSERT INTO countries(country_code, name, id_continent)
 VALUES
 ('BEL', 'Belgium', 1),
 ('BRA', 'Brazil', 3),
