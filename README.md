@@ -25,6 +25,7 @@
 1. Abrimos Dbeaver
 2. Creamos una base de datos SQLite
 ![Foto Dbeaver menu](assets/img/dbeaver_creardb.jpg)
+
 ![Foto Dbeaver opcion DB](assets/img/crear_DB_SQLite.jpg)
 *Aquí seleccionamos un fichero .db, o lo creamos insitu para almacenar los datos de nuestra base de datos*
 ![Foto Dbeaver opcion DB](assets/img/path_db.jpg)
@@ -88,10 +89,8 @@ Ahora que sabemos como relacionar los datos (dejaremos sales para el final), vam
 Adjunto aquí el arbol del repositorio para facilitar la búsqueda e inyección de SQL.
 
 ```
-any-company-global
-├─ any_company_global_normalized.sql  
+any-company-global 
 ├─ assets/img/                                      - Carpeta contenedora de recursos
-│  
 ├─ mi_base_de_datos.db                              - fichero con la información de la base de datos
 ├─ README.md                                        - Documentación de proyecto
 └─ scripts                                          - Carpeta que alberga los bloques de código SQL 
@@ -108,6 +107,7 @@ any-company-global
       ├─ create_countries.sql
       ├─ create_food_category.sql
       ├─ create_food_subcategory.sql
+      ├─ create_food_subcategory_sales.sql          - Tabla intermedia
       └─ create_sales.sql
 ```
 **RECOMIENDO EL SIGUIENTE ORDEN DE INSERCIÓN (DE LA TABLA MAS FUERTE A LA MÁS DEBIL)**
@@ -127,10 +127,9 @@ Todas las tablas bajo mi punto de vista pertenencen a una relación 1:N (1 a muc
 
 Sales: ¿El cliente puede realizar una venta que albergue varias ciudades o productos?
 
-Si es así, hay que realizar tablas intermedias con relacio N:M Muchos a muchos
+Si es así, hay que realizar tablas intermedias con relacion N:M Muchos a muchos
 
 En mi caso, no veo sentido que se pueda hacer una venta desde varios puntos distintos, porque normalmente se hace la compra desde una sucursal o ente, pero si veo lógico poder hacer una compra de varios productos.
-
 
 ![Foto Diagrama Chen](assets/img/Diagrama_ER_Chen.drawio.png)
 
